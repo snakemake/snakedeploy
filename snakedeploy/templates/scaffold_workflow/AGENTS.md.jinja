@@ -1,0 +1,10 @@
+# AGENTS.md
+
+* This workflow shall be implemented with Snakemake (https://snakemake.github.io).
+* Unless otherwise stated by the human user, always ensure that you follow the best practices: https://snakemake.readthedocs.io/en/stable/snakefiles/best_practices.html. Cache this document, but update it if it is older than a week or upon user request.
+{% if software_deployment_plugins -%}
+* Use the software deployment plugin{% if software_deployment_plugins|length > 1 %}s{% endif %} {{ software_deployment_plugins|join(",") }} to ensure the software stack for each rule. {% if software_deployment_plugins == ["conda"] %} do not add custom software/conda directives for rules using wrappers.{% endif %} Usage instructions for software deployment plugins can be found here: https://snakemake.github.io/snakemake-plugin-catalog/index.html
+{%- endif -%}
+{% if packages %}
+* For custom scripts, prefer the following set of packages if possible. Consider them language-wise, with the first mentioned language and associates packages used primarily, the second one as fallback, etc.: {{ packages|join(",") }}.
+{% endif %}

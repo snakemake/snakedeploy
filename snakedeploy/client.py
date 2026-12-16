@@ -13,6 +13,7 @@ from snakedeploy.deploy import deploy
 from snakedeploy.exceptions import UserError
 from snakedeploy.logger import setup_logger
 from snakedeploy.scaffold_plugins import scaffold_plugin
+from snakedeploy.scaffold_workflow import ScaffoldWorkflow
 
 from .snakemake_wrappers import update_snakemake_wrappers
 
@@ -140,6 +141,30 @@ def get_parser():
     )
 
     deploy_workflow_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Enforce overwriting of already present files.",
+    )
+
+    scaffold_workflow_parser = subparsers.add_parser(
+        "scaffold-workflow",
+        description="Scaffold a new workflow into the current directory, including a README.md "
+        "for humans and an AGENTS.md for AI agents. This command also works on existing "
+        "workflows and will add respective files in case they are not present.",
+        help="Scaffold a new workflow.",
+    )
+    scaffold_workflow_parser.add_argument(
+        "--agents-preferred-packages",
+        help="Preferred packages to be used for custom scripting in the workflow by AI agents (e.g. polars altair statsmodels).",
+        nargs="+",
+    )
+    scaffold_workflow_parser.add_argument(
+        "--agents-software-deployment-plugins",
+        help="Software deployment plugins to be used in the workflow by AI agents.",
+        nargs="+",
+        default=["conda"],
+    )
+    scaffold_workflow_parser.add_argument(
         "--force",
         action="store_true",
         help="Enforce overwriting of already present files.",
@@ -326,6 +351,12 @@ def main():
                 dest_path=Path(args.dest),
                 force=args.force,
             )
+        elif args.subcommand == "scaffold-workflow":
+            ScaffoldWorkflow(
+                agents_packages=args.agents_preferred_packages,
+                agents_software_deployment_plugins=args.agents_software_deployment_plugins,
+                force=args.force,
+            ).scaffold()
         elif args.subcommand == "collect-files":
             collect_files(config_sheet_path=args.config)
         elif args.subcommand == "pin-conda-envs":
