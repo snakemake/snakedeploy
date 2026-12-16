@@ -7,13 +7,13 @@ import sys
 from pathlib import Path
 
 import snakedeploy
-from snakedeploy.scaffold_workflow  import ScaffoldWorkflow
 from snakedeploy.collect_files import collect_files
 from snakedeploy.conda import pin_conda_envs, update_conda_envs
 from snakedeploy.deploy import deploy
 from snakedeploy.exceptions import UserError
 from snakedeploy.logger import setup_logger
 from snakedeploy.scaffold_plugins import scaffold_plugin
+from snakedeploy.scaffold_workflow import ScaffoldWorkflow
 
 from .snakemake_wrappers import update_snakemake_wrappers
 
@@ -355,7 +355,7 @@ def main():
             ScaffoldWorkflow(
                 agents_packages=args.agents_preferred_packages,
                 agents_software_deployment_plugins=args.agents_software_deployment_plugins,
-                force=args.force
+                force=args.force,
             ).scaffold()
         elif args.subcommand == "collect-files":
             collect_files(config_sheet_path=args.config)
