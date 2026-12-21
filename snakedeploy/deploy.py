@@ -35,7 +35,8 @@ class WorkflowDeployer:
         return self
 
     def __exit__(self, exc, value, tb):
-        self._cloned.cleanup()
+        if self._cloned is not None:
+            self._cloned.cleanup()
 
     @property
     def snakefile(self):
